@@ -1,0 +1,52 @@
+# CSP education impact & analysis — one doc per belief break built by the csp-edu-agent.
+# edu_impact.py reads edu/campaigns/*.json (+ edu/metrics/<key>.sql), pulls CleverTap
+# (inApp_Shown + the creative's one Quiz_Attempted event) and the business metric from
+# Metabase, writes edu/data/<key>.json for edu-impact.html?c=<key>. Every 2 h + manual.
+name: edu-impact
+
+on:
+  schedule:
+    - cron: "20 */2 * * *" # pages deploys at :38 → live within ~20 min
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: edu-impact
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: build edu/data + push if changed
+        env:
+          CLEVERTAP_ACCOUNT: ${{ secrets.CLEVERTAP_ACCOUNT }}
+          CLEVERTAP_PASSCODE: ${{ secrets.CLEVERTAP_PASSCODE }}
+          METABASE_API_KEY: ${{ secrets.METABASE_API_KEY }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 edu_impact.py
+          git add edu/data
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -q -m "data: refresh CSP education impact"
+            for attempt in 1 2 3; do
+              git pull --rebase --quiet origin main
+              if git push -q origin HEAD:main; then exit 0; fi
+              echo "push rejected — retry $attempt/3"
+              sleep 5
+            done
+            echo "::error::push failed after 3 attempts"
+            exit 1
+          fi

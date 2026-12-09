@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSP education — impact &amp; analysis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;background:#FAF9FC;color:#1A1426;line-height:1.55}
+.doc{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+.kick{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#D9008D}
+h1{font-size:28px;line-height:1.25;margin:6px 0 8px}
+.meta{color:#665E75;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.stale{background:#FFF3DC;color:#7A4A00;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:12px}
+.err{background:#FFE5E7;color:#9A1420}
+.tldr{background:#fff;border:1px solid #ECE6F1;border-left:4px solid #D9008D;border-radius:14px;padding:16px 18px;margin:22px 0;font-size:17px}
+h2{font-size:19px;margin:34px 0 10px}
+p.note{color:#665E75;font-size:14px;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:#fff;border:1px solid #ECE6F1;border-radius:14px;padding:14px}
+.tile .v{font-size:26px;font-weight:700}.tile .l{font-size:13px;color:#665E75}
+.bar{display:grid;grid-template-columns:220px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar .t{height:14px;background:#F0EAF4;border-radius:7px;overflow:hidden}.bar .f{height:100%;background:#D9008D;border-radius:7px}
+.bar .f.g{background:#008043}.bar .f.r{background:#D92130}.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ECE6F1;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid #F3EFF6}th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:#665E75;font-weight:600;background:#FBF9FD}
+.pos{color:#008043;font-weight:600}.neg{color:#D92130;font-weight:600}
+img.creative{max-width:100%;border-radius:14px;border:1px solid #ECE6F1;margin-top:6px}
+ul.list{list-style:none}ul.list li{background:#fff;border:1px solid #ECE6F1;border-radius:12px;padding:12px 14px;margin:8px 0}
+ul.list a{color:#1A1426;font-weight:600;text-decoration:none}
+.small{font-size:13px;color:#665E75}
+</style></head>
+<body><div class="doc" id="doc"><p class="small">Loading…</p></div>
+<script>
+/* Reads edu/data/<key>.json written every 2 h by .github/workflows/edu-impact.yml (edu_impact.py).
+   Counts and rates only - no CSP ids. ?c=<key> opens one creative; no ?c lists them all. */
+var D=document.getElementById('doc');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pct(a,b){return b?Math.round(1000*a/b)/10:null}
+function fmtp(p){return p==null?'—':(p<0.001?'<0.001':p.toFixed(3))}
+function age(g){var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(g||'');if(!m)return null;
+  var t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])-330*60000;return (Date.now()-t)/3600000}
+function bar(label,n,d,cls){var w=d?Math.max(1,100*n/d):0;
+  return '<div class="bar"><div>'+label+'</div><div class="t"><div class="f '+(cls||'')+'" style="width:'+w+'%"></div></div><div class="n">'+n+(d?' · '+pct(n,d)+'%':'')+'</div></div>'}
+function head(d){var c=d.config||{},h=age(d.generated),s='';
+  s+='<div class="kick">CSP education · impact &amp; analysis</div><h1>'+esc(c.title||d.key)+'</h1><div class="meta">';
+  if(c.linear)s+='<span>'+esc(c.linear)+'</span>';
+  if(c.live_date)s+='<span>Live from '+c.live_date.slice(6)+'/'+c.live_date.slice(4,6)+'/'+c.live_date.slice(0,4)+'</span>';
+  s+='<span>Refreshed '+esc(d.generated||'—')+' · every 2 h</span></div>';
+  if(h!==null&&h>6)s+='<div class="stale">Data is '+Math.round(h)+' h old — the refresh job may have failed. Numbers below are from the last good run.</div>';
+  if(d.last_error)s+='<div class="stale err">Last refresh error: '+esc(d.last_error)+'</div>';
+  return s}
+function verdict(d){var r=d.reach,i=d.impact||{},s='<b>'+r.shown+'</b> CSPs saw it; <b>'+r.attempted+'</b> answered the quiz ('+pct(r.attempted,r.shown)+'%)';
+  if(r.answered_with_correct_prop)s+=', and <b>'+pct(r.correct,r.answered_with_correct_prop)+'%</b> picked the new rule';
+  s+='. ';
+  if(i.status==='ok'){var a=i.arms[0],b=i.arms.filter(function(x){return x.arm==='not_shown'})[0];
+    if(a&&b&&a.rate!=null&&b.rate!=null){var good=(i.good==='down')?-1:1,dp=a.diff_pts*good;
+      s+='On <i>'+esc(i.name)+'</i>, CSPs who answered are at <b>'+a.rate+'%</b> vs <b>'+b.rate+'%</b> for CSPs not shown ('+(a.diff_pts>0?'+':'')+a.diff_pts+' pts, p '+fmtp(a.p)+')'+(a.p!=null&&a.p<0.05?(dp>0?' — a real difference in the right direction.':' — a real difference in the WRONG direction.'):' — not a clear difference yet.')}
+    else s+='Impact: not enough rows in each group yet.'}
+  else if(i.status==='pending')s+='Impact on the business metric: pending.';
+  else if(i.status==='error')s+='Impact query failed this run.';
+  return s}
+function one(d){var s=head(d),c=d.config||{};
+  if(d.status==='not_live'){D.innerHTML=s+'<div class="tldr">Not live yet. '+esc(d.why||'')+' Add the CleverTap campaign id to <code>edu/campaigns/'+esc(d.key)+'.json</code> and this doc fills itself on the next refresh.</div>'+what(c);return}
+  if(!d.reach){D.innerHTML=s+'<div class="tldr">No data yet.</div>';return}
+  var r=d.reach,b=d.belief,i=d.impact||{};
+  s+='<div class="tldr">'+verdict(d)+'</div>';
+  s+='<h2>1. Reach — who saw it and who attempted</h2><div class="tiles">'+
+   '<div class="tile"><div class="v">'+r.shown+'</div><div class="l">CSPs shown (CleverTap)</div></div>'+
+   '<div class="tile"><div class="v">'+r.attempted+'</div><div class="l">attempted the quiz</div></div>'+
+   '<div class="tile"><div class="v">'+(pct(r.attempted,r.shown)||0)+'%</div><div class="l">of shown attempted</div></div>'+
+   '<div class="tile"><div class="v">'+(r.answered_with_correct_prop?pct(r.correct,r.answered_with_correct_prop)+'%':'—')+'</div><div class="l">got it right</div></div></div>';
+  s+='<p class="note">Shown = unique CSPs with CleverTap’s own <code>inApp_Shown</code> for the campaign ('+r.shown_raw+' impressions). Attempted = unique CSPs with <code>'+esc(c.event)+'</code>. '+(r.shown-r.attempted)+' CSPs saw it and left without answering.'+(r.attempted_not_shown?' '+r.attempted_not_shown+' CSPs answered with no impression on record (SDK missed it) — counted as attempted.':'')+'</p>';
+  s+='<h2>2. What CSPs believed</h2>';if(c.question)s+='<p class="small" style="margin-bottom:8px">Quiz: <b>'+esc(c.question)+'</b></p>';
+  b.options.forEach(function(o){s+=bar(esc(o.label)+(o.is_correct?' ✓':o.is_old_belief?' (old belief)':''),o.csps,r.attempted,o.is_correct?'g':o.is_old_belief?'r':'')});
+  s+='<p class="note">English used by '+b.english+' CSPs ('+(pct(b.english,r.attempted)||0)+'%). Median time reading the first screen: '+(b.median_read_seconds==null?'—':b.median_read_seconds+' s')+' · answering: '+(b.median_quiz_seconds==null?'—':b.median_quiz_seconds+' s')+'.</p>';
+  s+='<h2>3. Impact on behaviour</h2>';
+  if(i.status==='ok'){s+='<p class="small" style="margin-bottom:8px">Metric: <b>'+esc(i.name)+'</b>'+(i.window?' — '+esc(i.window):'')+'. Higher is '+(i.good==='down'?'worse':'better')+'.</p>';
+    s+='<table><tr><th>Group</th><th>CSPs</th><th>'+esc(i.unit)+'</th><th>Rate</th><th>vs not shown</th><th>p</th></tr>';
+    i.arms.forEach(function(a){var cls=a.diff_pts==null?'':((a.diff_pts*(i.good==='down'?-1:1))>0?'pos':'neg');
+      s+='<tr><td>'+esc(a.label)+'</td><td>'+a.csps+'</td><td>'+a.rows+'</td><td>'+(a.rate==null?'—':a.rate+'%')+'</td><td class="'+cls+'">'+(a.diff_pts==null?'—':(a.diff_pts>0?'+':'')+a.diff_pts+' pts')+'</td><td>'+fmtp(a.p)+'</td></tr>'});
+    s+='</table>';var pp=i.pre_post;
+    if(pp&&pp.before!=null&&pp.after!=null)s+='<p class="note">Same CSPs, before vs after answering: '+pp.before+'% in the '+i.pre_days+' days before → '+pp.after+'% after ('+(pp.diff_pts>0?'+':'')+pp.diff_pts+' pts, p '+fmtp(pp.p)+'). Weakest comparison — trends and seasonality ride along.</p>';
+    s+='<p class="note">How to read it: "not shown" is the comparison group (eligible CSPs the campaign never reached). Answered vs saw-only is self-selected, so it is a signal, not proof. Rows are '+esc(i.unit)+', and one CSP can have many, so p-values are optimistic. No holdout was set — set one in CleverTap for a causal read.</p>'}
+  else if(i.status==='pending')s+='<div class="tldr" style="font-size:15px">Pending. '+esc(i.why)+'</div>';
+  else s+='<div class="stale err">Impact query failed: '+esc(i.why||'')+'</div>';
+  s+='<h2>4. Day by day</h2><table><tr><th>Date</th><th>CSPs shown</th><th>CSPs attempted (first answer)</th></tr>';
+  d.daily.slice().reverse().forEach(function(x){s+='<tr><td>'+x.date+'</td><td>'+x.shown+'</td><td>'+x.attempted+'</td></tr>'});
+  s+='</table>'+what(c);
+  s+='<h2>How this is measured</h2><p class="note">CleverTap events export (eu1) every 2 hours via GitHub Actions; business metric from Snowflake via Metabase. Unique CSPs by CleverTap profile <code>cspid</code>; test shop a0a0b1 excluded. One CleverTap event per creative — reach comes from CleverTap’s own impression. Source: <code>edu_impact.py</code>, config <code>edu/campaigns/'+esc(d.key)+'.json</code>.</p>';
+  D.innerHTML=s}
+function what(c){var s='';if(c.what||c.creative_png){s+='<h2>What CSPs see</h2>';if(c.what)s+='<p>'+esc(c.what)+'</p>';if(c.audience)s+='<p class="small">Audience: '+esc(c.audience)+'</p>';if(c.creative_png)s+='<img class="creative" src="'+esc(c.creative_png)+'" alt="creative">'}return s}
+function list(ix){var s='<div class="kick">CSP education</div><h1>Impact &amp; analysis</h1><p class="small">One doc per education in-app, refreshed every 2 hours.</p><ul class="list">';
+  ix.forEach(function(x){if(/^zz_/.test(x.key))return;s+='<li><a href="?c='+encodeURIComponent(x.key)+'">'+esc(x.title||x.key)+'</a><div class="small">'+esc(x.status)+' · refreshed '+esc(x.generated||'—')+'</div></li>'});
+  D.innerHTML=s+'</ul>'}
+var key=(location.search.match(/[?&]c=([a-z0-9_]+)/)||[])[1];
+fetch(key?'edu/data/'+key+'.json?t='+Date.now():'edu/data/index.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+ .then(function(d){key?one(d):list(d)}).catch(function(e){D.innerHTML='<div class="stale err">Could not load the data ('+esc(e.message)+').</div>'});
+</script></body></html>
