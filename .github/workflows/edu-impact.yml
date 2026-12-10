@@ -6,11 +6,15 @@ name: edu-impact
 
 on:
   schedule:
-    - cron: "20 */2 * * *" # pages deploys at :38 → live within ~20 min
+    - cron: "20 */2 * * *" # refresh, then deploy Pages in the same run
   workflow_dispatch: {}
 
+# The repo's own `pages` workflow is disabled on purpose (old campaigns ended), so this
+# workflow deploys the site itself after each refresh.
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: edu-impact
@@ -50,3 +54,20 @@ jobs:
             echo "::error::push failed after 3 attempts"
             exit 1
           fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
