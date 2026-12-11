@@ -1,7 +1,7 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-11 18:28 IST",
+ "generated": "2026-12-11 18:29 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
@@ -44,23 +44,23 @@
  },
  "sheet": {
   "status": "ok",
-  "csps": 0,
-  "rows": 49,
+  "csps": 4,
+  "rows": 56,
   "funnel": [
    {
     "event": "view",
     "label": "Opened the education",
-    "csps": 0
+    "csps": 4
    },
    {
     "event": "cta_ok",
     "label": "Tapped ठीक है (read it)",
-    "csps": 0
+    "csps": 1
    },
    {
     "event": "screen",
     "label": "Reached the quiz",
-    "csps": 0
+    "csps": 2
    },
    {
     "event": "answer",
@@ -89,9 +89,9 @@
    }
   ],
   "events": {
-   "view": 27,
-   "screen": 4,
-   "cta_ok": 3,
+   "view": 31,
+   "screen": 6,
+   "cta_ok": 4,
    "complete": 3,
    "wrong": 2,
    "answer": 3,
@@ -102,9 +102,9 @@
   "daily": [
    {
     "date": "2026-12-11",
-    "view": 0,
-    "cta_ok": 0,
-    "screen": 0,
+    "view": 4,
+    "cta_ok": 1,
+    "screen": 2,
     "answer": 0,
     "correct": 0,
     "wrong": 0,
@@ -112,12 +112,12 @@
     "lang": 0
    }
   ],
-  "updated": "2026-12-11T12:58:39.044Z"
+  "updated": "2026-12-11T12:59:55.982Z"
  },
  "status": "live",
  "reach": {
-  "shown": 0,
-  "shown_raw": 0,
+  "shown": 2,
+  "shown_raw": 2,
   "attempted": 0,
   "attempted_raw": 0,
   "correct": 0,
@@ -130,7 +130,13 @@
   "median_read_seconds": null,
   "median_quiz_seconds": null
  },
- "daily": [],
+ "daily": [
+  {
+   "date": "2026-12-11",
+   "shown": 2,
+   "attempted": 0
+  }
+ ],
  "impact": {
   "status": "pending",
   "why": "The ping-check claim tables are not in Snowflake yet. Once they are, edu/metrics/isp_renewal_ping.sql = one row per reactive claim by a flagged CSP: CSP_ID, EVENT_TS (IST), OUTCOME = 1 if unblock reason is 'online at the claim'."
