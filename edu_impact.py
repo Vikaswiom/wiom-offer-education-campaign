@@ -20,7 +20,8 @@ PER CREATIVE (all counts are UNIQUE CSPs by profileData.cspid, test shop a0a0b1 
              Rows are events, CSPs repeat — the p-value is optimistic; the page says so.
 OUTPUT is counts and rates only. No CSP id ever leaves this script (public repo / page).
 
-Secrets: CLEVERTAP_ACCOUNT / CLEVERTAP_PASSCODE (eu1), METABASE_API_KEY (impact only).
+Secrets: CLEVERTAP_ACCOUNT / CLEVERTAP_PASSCODE (eu1), METABASE_API_KEY (impact only),
+         EDU_SHEET_URLS (JSON {key: /exec url}; Sheet funnel, counts only, via ?action=stats).
 Usage: python3 edu_impact.py [key ...]   (no key = every config with campaign ids)
 """
 import collections
@@ -209,12 +210,48 @@ def arms(rows, ci, ti, oi, shown_first, att, live, pre_days, m):
 
 
 # ---------------------------------------------------------------- build
+SHEET_FUNNEL = [("view", "Opened the education"), ("cta_ok", "Tapped ठीक है (read it)"), ("screen", "Reached the quiz"),
+                ("answer", "Answered"), ("correct", "Picked the new rule"), ("wrong", "Picked the old belief"),
+                ("close", "Closed with ठीक है"), ("lang", "Switched language")]
+
+
+def pull_sheet(cfg, key):
+    """Unique CSPs per step from the creative's Google Sheet tracker (?action=stats, counts only).
+    The /exec URL is a secret: EDU_SHEET_URLS = {"<key>": "https://script.google.com/macros/s/.../exec"}."""
+    page = cfg.get("sheet_page")
+    if not page:
+        return None
+    try:
+        url = json.loads(os.environ.get("EDU_SHEET_URLS") or "{}").get(key)
+    except ValueError:
+        url = None
+    if not url:
+        return {"status": "no_url", "why": "EDU_SHEET_URLS secret has no entry for this creative."}
+    with urllib.request.urlopen(url + "?action=stats", timeout=60) as r:
+        st = json.load(r)
+    b = (st.get("by_page") or {}).get(page)
+    if b is None:
+        return {"status": "error", "why": "page %s not in the tracker" % page}
+    ube = b.get("users_by_event") or {}
+    days = []
+    for d in sorted(b.get("by_day") or {}):
+        ev = b["by_day"][d]
+        days.append({"date": d, **{e: (ev.get(e) or {}).get("users", 0) for e, _ in SHEET_FUNNEL}})
+    return {"status": "ok", "csps": b.get("users", 0), "rows": b.get("rows", 0),
+            "funnel": [{"event": e, "label": l, "csps": ube.get(e, 0)} for e, l in SHEET_FUNNEL],
+            "events": b.get("events") or {}, "daily": days, "updated": st.get("updated")}
+
+
 def build(key):
     cfg = json.load(open(here("edu", "campaigns", key + ".json"), encoding="utf-8"))
     ids = [c for c in cfg.get("campaign_ids", []) if c and not str(c).startswith("PASTE")]
     out = {"key": key, "title": cfg.get("title"), "generated": datetime.now(IST).strftime("%Y-%m-%d %H:%M IST"),
            "config": {k: cfg.get(k) for k in ("title", "linear", "live_date", "event", "question", "options",
-                                              "correct_option", "old_belief_option", "creative_png", "what", "audience")}}
+                                              "correct_option", "old_belief_option", "creative_png", "what", "audience", "sheet_page")}}
+    try:
+        out["sheet"] = pull_sheet(cfg, key)
+    except Exception as e:                       # the Sheet must never break the CleverTap part
+        out["sheet"] = {"status": "error", "why": str(e)[:200]}
     if not ids:
         out["status"] = "not_live"
         out["why"] = "No CleverTap campaign id in the config yet."

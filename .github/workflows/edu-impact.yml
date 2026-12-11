@@ -1,12 +1,12 @@
 # CSP education impact & analysis — one doc per belief break built by the csp-edu-agent.
 # edu_impact.py reads edu/campaigns/*.json (+ edu/metrics/<key>.sql), pulls CleverTap
 # (inApp_Shown + the creative's one Quiz_Attempted event) and the business metric from
-# Metabase, writes edu/data/<key>.json for edu-impact.html?c=<key>. Every 2 h + manual.
+# Metabase, writes edu/data/<key>.json for edu-impact.html?c=<key>. Every hour + manual.
 name: edu-impact
 
 on:
   schedule:
-    - cron: "20 */2 * * *" # refresh, then deploy Pages in the same run
+    - cron: "20 * * * *" # refresh, then deploy Pages in the same run
   workflow_dispatch: {}
 
 # The repo's own `pages` workflow is disabled on purpose (old campaigns ended), so this
@@ -36,6 +36,7 @@ jobs:
           CLEVERTAP_ACCOUNT: ${{ secrets.CLEVERTAP_ACCOUNT }}
           CLEVERTAP_PASSCODE: ${{ secrets.CLEVERTAP_PASSCODE }}
           METABASE_API_KEY: ${{ secrets.METABASE_API_KEY }}
+          EDU_SHEET_URLS: ${{ secrets.EDU_SHEET_URLS }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

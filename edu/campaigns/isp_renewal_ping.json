@@ -1,15 +1,20 @@
 {
  "title": "ISP renewal ticket — resolved only when net works",
  "linear": "STA-188",
- "what": "Belief break: a reactive ISP renewal ticket no longer resolves on claim; it resolves when the connection's net works, then payment lands in the wallet.",
+ "what": "Belief break: from 21 Dec, a reactive ISP renewal ticket no longer resolves on claim; it resolves when the connection's net works, then payment lands in the wallet.",
  "audience": "CSPs whose ping-check flag is on (rollout batches from Akhil)",
- "campaign_ids": ["PASTE_CAMPAIGN_ID"],
+ "campaign_ids": [
+  "PASTE_CAMPAIGN_ID"
+ ],
  "live_date": "20261210",
  "event": "CSP_IspRenewalPing_Quiz_Attempted",
  "prop_option": "option",
  "prop_correct": "is_correct",
  "question": "ISP रिन्यूअल टिकट के पैसे कब आएंगे?",
- "options": {"1": "क्लेम करते ही", "2": "जब कनेक्शन पर नेट चले"},
+ "options": {
+  "1": "क्लेम करते ही",
+  "2": "जब कनेक्शन पर नेट चले"
+ },
  "correct_option": "2",
  "old_belief_option": "1",
  "creative_png": "edu/img/isp_renewal_ping.png",
@@ -20,5 +25,6 @@
   "good": "up",
   "pre_days": 30,
   "pending_reason": "The ping-check claim tables are not in Snowflake yet. Once they are, edu/metrics/isp_renewal_ping.sql = one row per reactive claim by a flagged CSP: CSP_ID, EVENT_TS (IST), OUTCOME = 1 if unblock reason is 'online at the claim'."
- }
+ },
+ "sheet_page": "isp_renewal_ping_edu"
 }

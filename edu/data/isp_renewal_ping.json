@@ -1,7 +1,7 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-11 17:10 IST",
+ "generated": "2026-12-11 17:04 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
@@ -15,8 +15,74 @@
   "correct_option": "2",
   "old_belief_option": "1",
   "creative_png": "edu/img/isp_renewal_ping.png",
-  "what": "Belief break: a reactive ISP renewal ticket no longer resolves on claim; it resolves when the connection's net works, then payment lands in the wallet.",
-  "audience": "CSPs whose ping-check flag is on (rollout batches from Akhil)"
+  "what": "Belief break: from 21 Dec, a reactive ISP renewal ticket no longer resolves on claim; it resolves when the connection's net works, then payment lands in the wallet.",
+  "audience": "CSPs whose ping-check flag is on (rollout batches from Akhil)",
+  "sheet_page": "isp_renewal_ping_edu"
+ },
+ "sheet": {
+  "status": "ok",
+  "csps": 0,
+  "rows": 5,
+  "funnel": [
+   {
+    "event": "view",
+    "label": "Opened the education",
+    "csps": 0
+   },
+   {
+    "event": "cta_ok",
+    "label": "Tapped ठीक है (read it)",
+    "csps": 0
+   },
+   {
+    "event": "screen",
+    "label": "Reached the quiz",
+    "csps": 0
+   },
+   {
+    "event": "answer",
+    "label": "Answered",
+    "csps": 0
+   },
+   {
+    "event": "correct",
+    "label": "Picked the new rule",
+    "csps": 0
+   },
+   {
+    "event": "wrong",
+    "label": "Picked the old belief",
+    "csps": 0
+   },
+   {
+    "event": "close",
+    "label": "Closed with ठीक है",
+    "csps": 0
+   },
+   {
+    "event": "lang",
+    "label": "Switched language",
+    "csps": 0
+   }
+  ],
+  "events": {
+   "view": 4,
+   "screen": 1
+  },
+  "daily": [
+   {
+    "date": "2026-12-11",
+    "view": 0,
+    "cta_ok": 0,
+    "screen": 0,
+    "answer": 0,
+    "correct": 0,
+    "wrong": 0,
+    "close": 0,
+    "lang": 0
+   }
+  ],
+  "updated": "2026-12-11T11:34:14.223Z"
  },
  "status": "not_live",
  "why": "No CleverTap campaign id in the config yet."

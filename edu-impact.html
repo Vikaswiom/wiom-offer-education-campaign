@@ -31,7 +31,7 @@ ul.list a{color:#1A1426;font-weight:600;text-decoration:none}
 </style></head>
 <body><div class="doc" id="doc"><p class="small">Loading…</p></div>
 <script>
-/* Reads edu/data/<key>.json written every 2 h by .github/workflows/edu-impact.yml (edu_impact.py).
+/* Reads edu/data/<key>.json written every hour by .github/workflows/edu-impact.yml (edu_impact.py).
    Counts and rates only - no CSP ids. ?c=<key> opens one creative; no ?c lists them all. */
 var D=document.getElementById('doc');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -44,9 +44,9 @@ function bar(label,n,d,cls){var w=d?Math.max(1,100*n/d):0;
 function head(d){var c=d.config||{},h=age(d.generated),s='';
   s+='<div class="kick">CSP education · impact &amp; analysis</div><h1>'+esc(c.title||d.key)+'</h1><div class="meta">';
   if(c.linear)s+='<span>'+esc(c.linear)+'</span>';
-  if(c.live_date)s+='<span>Live from '+c.live_date.slice(6)+'/'+c.live_date.slice(4,6)+'/'+c.live_date.slice(0,4)+'</span>';
-  s+='<span>Refreshed '+esc(d.generated||'—')+' · every 2 h</span></div>';
-  if(h!==null&&h>6)s+='<div class="stale">Data is '+Math.round(h)+' h old — the refresh job may have failed. Numbers below are from the last good run.</div>';
+  if(c.live_date&&d.status==='live')s+='<span>Live from '+c.live_date.slice(6)+'/'+c.live_date.slice(4,6)+'/'+c.live_date.slice(0,4)+'</span>';
+  s+='<span>Refreshed '+esc(d.generated||'—')+' · every hour</span></div>';
+  if(h!==null&&h>3)s+='<div class="stale">Data is '+Math.round(h)+' h old — the refresh job may have failed. Numbers below are from the last good run.</div>';
   if(d.last_error)s+='<div class="stale err">Last refresh error: '+esc(d.last_error)+'</div>';
   return s}
 function verdict(d){var r=d.reach,i=d.impact||{},s='<b>'+r.shown+'</b> CSPs saw it; <b>'+r.attempted+'</b> answered the quiz ('+pct(r.attempted,r.shown)+'%)';
@@ -60,7 +60,7 @@ function verdict(d){var r=d.reach,i=d.impact||{},s='<b>'+r.shown+'</b> CSPs saw 
   else if(i.status==='error')s+='Impact query failed this run.';
   return s}
 function one(d){var s=head(d),c=d.config||{};
-  if(d.status==='not_live'){D.innerHTML=s+'<div class="tldr">Not live yet. '+esc(d.why||'')+' Add the CleverTap campaign id to <code>edu/campaigns/'+esc(d.key)+'.json</code> and this doc fills itself on the next refresh.</div>'+what(c);return}
+  if(d.status==='not_live'){D.innerHTML=s+'<div class="tldr">Not live yet. '+esc(d.why||'')+' Add the CleverTap campaign id to <code>edu/campaigns/'+esc(d.key)+'.json</code> and this doc fills itself on the next refresh.</div>'+sheet(d,1)+what(c);return}
   if(!d.reach){D.innerHTML=s+'<div class="tldr">No data yet.</div>';return}
   var r=d.reach,b=d.belief,i=d.impact||{};
   s+='<div class="tldr">'+verdict(d)+'</div>';
@@ -85,11 +85,24 @@ function one(d){var s=head(d),c=d.config||{};
   else s+='<div class="stale err">Impact query failed: '+esc(i.why||'')+'</div>';
   s+='<h2>4. Day by day</h2><table><tr><th>Date</th><th>CSPs shown</th><th>CSPs attempted (first answer)</th></tr>';
   d.daily.slice().reverse().forEach(function(x){s+='<tr><td>'+x.date+'</td><td>'+x.shown+'</td><td>'+x.attempted+'</td></tr>'});
-  s+='</table>'+what(c);
-  s+='<h2>How this is measured</h2><p class="note">CleverTap events export (eu1) every 2 hours via GitHub Actions; business metric from Snowflake via Metabase. Unique CSPs by CleverTap profile <code>cspid</code>; test shop a0a0b1 excluded. One CleverTap event per creative — reach comes from CleverTap’s own impression. Source: <code>edu_impact.py</code>, config <code>edu/campaigns/'+esc(d.key)+'.json</code>.</p>';
+  s+='</table>'+sheet(d,5)+what(c);
+  s+='<h2>How this is measured</h2><p class="note">CleverTap events export (eu1) and the Google Sheet tracker every hour via GitHub Actions; business metric from Snowflake via Metabase. Unique CSPs by CleverTap profile <code>cspid</code>; test shop a0a0b1 excluded. One CleverTap event per creative — reach comes from CleverTap’s own impression. Source: <code>edu_impact.py</code>, config <code>edu/campaigns/'+esc(d.key)+'.json</code>.</p>';
   D.innerHTML=s}
+function sheet(d,n){var g=d.sheet;if(!g)return '';var s='<h2>'+n+'. Step by step — Google Sheet tracker</h2>';
+  if(g.status!=='ok')return s+'<p class="note">'+(g.status==='no_url'?'Sheet not connected: ':'Sheet read failed: ')+esc(g.why||'')+'</p>';
+  var top=(g.funnel[0]||{}).csps||0;
+  if(!top)return s+'<p class="note">No CSP has opened it yet (test rows are ignored). Steps tracked: '+g.funnel.map(function(f){return esc(f.label)}).join(' → ')+'.</p>';
+  g.funnel.forEach(function(f){s+=bar(esc(f.label),f.csps,top,f.event==='correct'?'g':f.event==='wrong'?'r':'')});
+  var f={};g.funnel.forEach(function(x){f[x.event]=x.csps});
+  var drop=[];if(top-(f.cta_ok||0)>0)drop.push('<b>'+(top-(f.cta_ok||0))+'</b> opened but never tapped ठीक है');
+  if((f.screen||0)-(f.answer||0)>0)drop.push('<b>'+((f.screen||0)-(f.answer||0))+'</b> reached the quiz but didn’t answer');
+  s+='<p class="note">Unique CSPs per step (each step counted once per CSP). '+(drop.length?'Drop-off: '+drop.join(' · ')+'. ':'')+
+     (d.reach?'Cross-check: CleverTap counts '+d.reach.attempted+' attempted vs '+(f.answer||0)+' answered in the Sheet — a gap means one channel lost events.':'')+'</p>';
+  if(g.daily&&g.daily.length){s+='<table style="margin-top:10px"><tr><th>Date</th><th>Opened</th><th>Read (ठीक है)</th><th>Answered</th><th>Right</th><th>Old belief</th></tr>';
+    g.daily.slice().reverse().forEach(function(x){s+='<tr><td>'+x.date+'</td><td>'+x.view+'</td><td>'+x.cta_ok+'</td><td>'+x.answer+'</td><td>'+x.correct+'</td><td>'+x.wrong+'</td></tr>'});s+='</table>'}
+  return s}
 function what(c){var s='';if(c.what||c.creative_png){s+='<h2>What CSPs see</h2>';if(c.what)s+='<p>'+esc(c.what)+'</p>';if(c.audience)s+='<p class="small">Audience: '+esc(c.audience)+'</p>';if(c.creative_png)s+='<img class="creative" src="'+esc(c.creative_png)+'" alt="creative">'}return s}
-function list(ix){var s='<div class="kick">CSP education</div><h1>Impact &amp; analysis</h1><p class="small">One doc per education in-app, refreshed every 2 hours.</p><ul class="list">';
+function list(ix){var s='<div class="kick">CSP education</div><h1>Impact &amp; analysis</h1><p class="small">One doc per education in-app, refreshed every hour.</p><ul class="list">';
   ix.forEach(function(x){if(/^zz_/.test(x.key))return;s+='<li><a href="?c='+encodeURIComponent(x.key)+'">'+esc(x.title||x.key)+'</a><div class="small">'+esc(x.status)+' · refreshed '+esc(x.generated||'—')+'</div></li>'});
   D.innerHTML=s+'</ul>'}
 var key=(location.search.match(/[?&]c=([a-z0-9_]+)/)||[])[1];
