@@ -1,7 +1,7 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-11 17:04 IST",
+ "generated": "2026-12-11 17:10 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
@@ -82,7 +82,7 @@
     "lang": 0
    }
   ],
-  "updated": "2026-12-11T11:34:14.223Z"
+  "updated": "2026-12-11T11:40:47.636Z"
  },
  "status": "not_live",
  "why": "No CleverTap campaign id in the config yet."
