@@ -1,7 +1,7 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-11 18:24 IST",
+ "generated": "2026-12-11 18:28 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
@@ -17,7 +17,30 @@
   "creative_png": "edu/img/isp_renewal_ping.png",
   "what": "Belief break: from 21 Dec, a reactive ISP renewal ticket no longer resolves on claim; it resolves when the connection's net works, then payment lands in the wallet.",
   "audience": "CSPs whose ping-check flag is on (rollout batches from Akhil)",
-  "sheet_page": "isp_renewal_ping_edu"
+  "sheet_page": "isp_renewal_ping_edu",
+  "screens": [
+   {
+    "png": "edu/img/isp_renewal_ping/1-main.png",
+    "label": "1. Education (opens on app launch)"
+   },
+   {
+    "png": "edu/img/isp_renewal_ping/2-q.png",
+    "label": "2. Quiz (after ठीक है)"
+   },
+   {
+    "png": "edu/img/isp_renewal_ping/3-wrong.png",
+    "label": "3a. Picked the old belief"
+   },
+   {
+    "png": "edu/img/isp_renewal_ping/4-right.png",
+    "label": "3b. Picked the new rule"
+   },
+   {
+    "png": "edu/img/isp_renewal_ping/5-en.png",
+    "label": "English version"
+   }
+  ],
+  "creative_html": "edu/creative/isp_renewal_ping.html"
  },
  "sheet": {
   "status": "ok",
@@ -89,7 +112,7 @@
     "lang": 0
    }
   ],
-  "updated": "2026-12-11T12:54:47.421Z"
+  "updated": "2026-12-11T12:58:39.044Z"
  },
  "status": "live",
  "reach": {

@@ -28,6 +28,7 @@ img.creative{max-width:100%;border-radius:14px;border:1px solid #ECE6F1;margin-t
 ul.list{list-style:none}ul.list li{background:#fff;border:1px solid #ECE6F1;border-radius:12px;padding:12px 14px;margin:8px 0}
 ul.list a{color:#1A1426;font-weight:600;text-decoration:none}
 .small{font-size:13px;color:#665E75}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}.shots figure{margin:0}.shots img{width:100%;border-radius:12px;border:1px solid #ECE6F1;display:block}.shots figcaption{font-size:12px;color:#665E75;margin-top:6px}iframe.try{width:375px;max-width:100%;height:720px;border:1px solid #ECE6F1;border-radius:18px;background:#fff;display:block;margin-top:8px}
 </style></head>
 <body><div class="doc" id="doc"><p class="small">Loading…</p></div>
 <script>
@@ -49,7 +50,7 @@ function head(d){var c=d.config||{},h=age(d.generated),s='';
   if(h!==null&&h>3)s+='<div class="stale">Data is '+Math.round(h)+' h old — the refresh job may have failed. Numbers below are from the last good run.</div>';
   if(d.last_error)s+='<div class="stale err">Last refresh error: '+esc(d.last_error)+'</div>';
   return s}
-function verdict(d){var r=d.reach,i=d.impact||{},s='<b>'+r.shown+'</b> CSPs saw it; <b>'+r.attempted+'</b> answered the quiz ('+pct(r.attempted,r.shown)+'%)';
+function verdict(d){var r=d.reach,i=d.impact||{};if(!r.shown&&!r.attempted)return 'Campaign is live — no CSP has seen it yet (test accounts are not counted). Numbers fill in on the hourly refresh.';var s='<b>'+r.shown+'</b> CSPs saw it; <b>'+r.attempted+'</b> answered the quiz ('+pct(r.attempted,r.shown)+'%)';
   if(r.answered_with_correct_prop)s+=', and <b>'+pct(r.correct,r.answered_with_correct_prop)+'%</b> picked the new rule';
   s+='. ';
   if(i.status==='ok'){var a=i.arms[0],b=i.arms.filter(function(x){return x.arm==='not_shown'})[0];
@@ -101,7 +102,11 @@ function sheet(d,n){var g=d.sheet;if(!g)return '';var s='<h2>'+n+'. Step by step
   if(g.daily&&g.daily.length){s+='<table style="margin-top:10px"><tr><th>Date</th><th>Opened</th><th>Read (ठीक है)</th><th>Answered</th><th>Right</th><th>Old belief</th></tr>';
     g.daily.slice().reverse().forEach(function(x){s+='<tr><td>'+x.date+'</td><td>'+x.view+'</td><td>'+x.cta_ok+'</td><td>'+x.answer+'</td><td>'+x.correct+'</td><td>'+x.wrong+'</td></tr>'});s+='</table>'}
   return s}
-function what(c){var s='';if(c.what||c.creative_png){s+='<h2>What CSPs see</h2>';if(c.what)s+='<p>'+esc(c.what)+'</p>';if(c.audience)s+='<p class="small">Audience: '+esc(c.audience)+'</p>';if(c.creative_png)s+='<img class="creative" src="'+esc(c.creative_png)+'" alt="creative">'}return s}
+function what(c){var s='';if(!(c.what||c.creative_png||c.screens))return s;s+='<h2>What CSPs see</h2>';if(c.what)s+='<p>'+esc(c.what)+'</p>';if(c.audience)s+='<p class="small">Audience: '+esc(c.audience)+'</p>';
+  if(c.screens&&c.screens.length){s+='<div class="shots">';c.screens.forEach(function(x){s+='<figure><img src="'+esc(x.png)+'" alt="'+esc(x.label)+'" loading="lazy"><figcaption>'+esc(x.label)+'</figcaption></figure>'});s+='</div>'}
+  else if(c.creative_png)s+='<img class="creative" src="'+esc(c.creative_png)+'" alt="the creative">';
+  if(c.creative_html)s+='<h2>Try it</h2><p class="small">The real HTML, tappable — tracking is off in this copy, nothing is recorded. <a href="'+esc(c.creative_html)+'?preview=1" target="_blank" rel="noopener">Open full screen</a></p><iframe class="try" src="'+esc(c.creative_html)+'?preview=1" title="the creative"></iframe>';
+  return s}
 function list(ix){var s='<div class="kick">CSP education</div><h1>Impact &amp; analysis</h1><p class="small">One doc per education in-app, refreshed every hour.</p><ul class="list">';
   ix.forEach(function(x){if(/^zz_/.test(x.key))return;s+='<li><a href="?c='+encodeURIComponent(x.key)+'">'+esc(x.title||x.key)+'</a><div class="small">'+esc(x.status)+' · refreshed '+esc(x.generated||'—')+'</div></li>'});
   D.innerHTML=s+'</ul>'}

@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Noto Sans Devanagari','Nirmala UI','Segoe UI',sans-serif;color:#1A1426;background:#fff}
+.sc{display:none;position:fixed;inset:0;flex-direction:column;background:radial-gradient(120% 55% at 50% 0,#FFE3F3 0,#FFF6FB 45%,#fff 75%);padding:28px 16px calc(16px + env(safe-area-inset-bottom))}
+.b{flex:1;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.sp{flex:1;min-height:12px}
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px;min-height:36px}
+.toggle{display:flex;align-items:center;gap:5px;border:0;background:#E8E4F0;color:#665E75;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer}
+.toggle:active{background:#DDD8E6}
+.ann{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#FFE3F3;color:#D9008D}
+.ann svg{width:30px;height:30px}
+.h{text-align:center;font-size:clamp(19px,6.3vw,24px);font-weight:800;line-height:1.38;letter-spacing:-.01em;margin:0 0 18px}
+.h .hl{color:#D9008D}
+.sub{text-align:center;font-size:16.5px;line-height:1.6;color:#443D54;margin:0 6px 22px}
+.out{background:#fff;border:1px solid #F0EAF4;border-radius:20px;padding:6px 16px;box-shadow:0 6px 18px rgba(26,20,38,.05)}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;font-size:16px;font-weight:600;line-height:1.45}
+.row+.row{border-top:1px solid #F3EFF6}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#FFE3F3;color:#D9008D}
+.ico svg{width:20px;height:20px}
+.btn{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:16px;background:#D9008D;color:#fff;font:inherit;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(217,0,141,.28);margin-top:14px;transition:background-color .2s,transform .12s}
+.btn:active{transform:scale(.985);background:#B8007A}
+.btn.off{background:#EEEAF2;color:#A49BB4;box-shadow:none;pointer-events:none}
+.btn:focus-visible,.op:focus-visible{outline:3px solid #FF8AD0;outline-offset:2px}
+.sc .b>*{animation:up .3s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#main{display:flex}
+#q:target{display:flex}
+#q:target~#main{display:none}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:#FFE3F3;color:#B0006F;font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px;margin-bottom:16px}
+.qh{font-size:22px;font-weight:800;line-height:1.4;margin:0 2px 22px}
+.op{display:flex;align-items:center;gap:14px;min-height:60px;background:#fff;border:1.5px solid #ECE6F1;border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:16px;line-height:1.5;color:#2E2640;cursor:pointer;box-shadow:0 3px 10px rgba(26,20,38,.04);transition:border-color .2s,background-color .2s,opacity .2s}
+.op .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #CFC6DA;display:flex;align-items:center;justify-content:center}
+.op .rd svg{width:13px;height:13px;display:none}
+.op .lb{display:none;margin-left:auto;flex:none;background:#008043;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.op.ok{background:#E1FAED;border-color:#008043;color:#0B5E35;font-weight:700}
+.op.ok .rd{background:#008043;border-color:#008043}.op.ok .rd .t{display:block}.op.ok .lb{display:inline-block}
+.op.bad{background:#FFE5E7;border-color:#D92130;color:#9A1420}
+.op.bad .rd{background:#D92130;border-color:#D92130}.op.bad .rd .x{display:block}
+.answered .op{cursor:default}
+.answered .op:not(.ok):not(.bad){opacity:.5}
+.fb,.wb{display:none;gap:10px;align-items:flex-start;border-radius:14px;padding:14px;font-size:15px;font-weight:600;line-height:1.5;margin-top:4px;animation:up .25s ease-out}
+.fb{background:#E1FAED;color:#0B5E35}
+.wb{background:#FFF6E5;color:#5C3D00}
+.right .fb,.wrong .wb{display:flex}
+.ann,.h,.sub,.out,.note,.tag,.qh,.op{flex-shrink:0}
+#main .ann{width:56px;height:56px;margin-bottom:12px}#main .h{margin-bottom:14px}#main .sub{margin-bottom:14px;font-size:15.5px}#main .row{padding:12px 0}
+.ico.g{background:#E1FAED;color:#008043}.ico.a{background:#FFF3DC;color:#B26A00}
+.note{display:flex;gap:10px;align-items:flex-start;background:#E1FAED;color:#0B5E35;border-radius:14px;padding:11px 13px;margin-top:10px;font-size:14.5px;font-weight:600;line-height:1.5}
+.note svg{flex:none;width:20px;height:20px;margin-top:1px}.note .tip{display:block;font-weight:500;color:#2E5E45}
+</style></head><body>
+
+<!-- ISP renewal ping check (STA-188) · Belief break (UAF §4a): inform -> "ठीक है" -> 1-question quiz.
+     Rules baked in: no close/skip before an answer · one answer only (no retry) ·
+     wrong -> correct option turns green + correction + ONE button · no score.
+     Screen order matters: #q must come BEFORE #main for the :target rule. -->
+
+<div class="sc" id="q">
+<div class="b" id="qb">
+<div class="tag" data-k="tag">छोटा सवाल</div>
+<div class="qh" data-k="q">ISP रिन्यूअल टिकट के पैसे कब आएंगे?</div>
+<div class="op" role="button" tabindex="0" onclick="ans(this,1)" data-c="0"><span class="rd"><svg class="t" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="x" viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tx" data-k="o1">क्लेम करते ही</span><span class="lb" data-k="lb1">सही जवाब</span></div>
+<div class="op" role="button" tabindex="0" onclick="ans(this,2)" data-c="1"><span class="rd"><svg class="t" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="x" viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tx" data-k="o2">जब कनेक्शन पर नेट चले</span><span class="lb" data-k="lb2">सही जवाब</span></div>
+<div class="fb"><span data-k="right">बिल्कुल सही! कनेक्शन पर नेट चलते ही टिकट रिज़ॉल्व होगा और पेमेंट वॉलेट में आएगा।</span></div>
+<div class="wb"><span data-k="wrong">अब क्लेम करते ही नहीं। कनेक्शन पर नेट चलने पर ही टिकट रिज़ॉल्व होगा।</span></div>
+<div class="sp"></div>
+</div>
+<a class="btn off" id="done" href="clevertap://closeInApp" onclick="return fin(event)" aria-disabled="true" data-k="done">ठीक है</a>
+</div>
+
+<div class="sc" id="main">
+<div class="topbar"><button class="toggle" type="button" onclick="toggleLang()"><span class="langLbl">English</span></button></div>
+<div class="b">
+<div class="sp"></div>
+<div class="ann" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.6" fill="currentColor"/></svg></div>
+<div class="h" data-k="title">21 दिसंबर से रिन्यूअल टिकट रिज़ॉल्व होने के लिए <span class="hl">नेट चलना ज़रूरी</span></div>
+<div class="out">
+<div class="row"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M7 5h10M7 9.5h10M7 5h3.5a4.5 4.5 0 0 1 0 9H7l7 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-k="r3">नेट चालू होते ही पेमेंट आपके वॉलेट में</span></div>
+</div>
+<div class="note"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tip" data-k="tip"><b>टिप:</b> क्लेम करने से पहले ग्राहक से पूछ लें कि नेट चल रहा है या नहीं</span></div>
+<div class="sp"></div>
+</div>
+<a class="btn" href="#q" data-sheet="cta_ok" data-ct="CTA_Tapped" data-ct-cta="ok" onclick="if(!ctTok)ctTok=Date.now()" data-k="ok">ठीक है</a>
+</div>
+
+<div style="display:none"><span id="uid-a"></span><span id="uid-b"></span></div>
+<script>
+/* Google Sheet tracker (sheet-event-tracking): every view, screen and tap -> Sheet tab IspRenewalPingEdu. Identity from the hidden uid spans above. */
+var SHEET_URL  = 'https://script.google.com/macros/s/REPLACE_ME/exec';
+var SHEET_PAGE = 'isp_renewal_ping_edu';
+var SHEET_FLOW = 'ISP_RENEWAL_PING_EDU';
+var SHEET_UID_ELS = 'uid-a,uid-b';
+var SHEET_SCREEN_SEL = '';
+var SHEET_LANG = 'hi';
+
+var SHEET_WS = new RegExp('^[' + String.fromCharCode(9, 10, 13, 32, 160) + ']+|[' + String.fromCharCode(9, 10, 13, 32, 160) + ']+$', 'g');
+var SHEET_Q = (function(){
+  var out = {}, m, re = /[?&#]([a-zA-Z0-9_-]+)=([^&#]*)/g, s = location.search + location.hash, v;
+  while ((m = re.exec(s))) {
+    try { v = decodeURIComponent(m[2].replace(/[+]/g, ' ')); } catch (e) { v = m[2]; }
+    out[m[1].toLowerCase().replace(/[_-]/g, '')] = v;
+  }
+  return out;
+})();
+function sheetClean(v){
+  v = String(v == null ? '' : v).replace(SHEET_WS, '');
+  if (!v || v === '0' || v === 'null' || v === 'undefined' || v.toLowerCase() === 'default' || v.indexOf('{') >= 0 || v.indexOf('%7B') >= 0) return '';
+  return v.substring(0, 80);
+}
+function sheetFromEls(ids){
+  var a = String(ids || '').split(','), i, el, v;
+  for (i = 0; i < a.length; i++) {
+    el = a[i] ? document.getElementById(a[i].replace(SHEET_WS, '')) : null;
+    v = el ? sheetClean(el.textContent) : '';
+    if (v) return v;
+  }
+  return '';
+}
+var SHEET_UID = sheetFromEls(SHEET_UID_ELS)
+  || sheetClean(SHEET_Q.cspid || SHEET_Q.csp || SHEET_Q.uid || SHEET_Q.userid || SHEET_Q.id)
+  || 'unknown';
+var SHEET_APP = String(SHEET_Q.app || '').toUpperCase();
+if (SHEET_APP !== 'TECH' && SHEET_APP !== 'CSP') SHEET_APP = 'CSP';
+var SHEET_OID = (function(){
+  var s = '';
+  try { s = Math.random().toString(36).substring(2, 8); } catch (e) {}
+  return (+new Date()).toString(36) + (s || 'xxxxxx');
+})();
+var SHEET_ONCE = {};
+var SHEET_OK = SHEET_URL.indexOf('https://script.google.com/macros/s/') === 0
+  && SHEET_URL.slice(-5) === '/exec' && SHEET_URL.length > 70 && !SHEET_Q.preview;
+
+function sheetBeacon(url){
+  function viaImage(){ try { new Image().src = url; return true; } catch (e) { return false; } }
+  function viaXhr(){ try { var x = new XMLHttpRequest(); x.open('GET', url, true); x.send(); return true; } catch (e) { return false; } }
+  if (typeof fetch === 'function') {
+    try { fetch(url, { mode: 'no-cors', cache: 'no-store', keepalive: true }).catch(function(){ if (!viaImage()) viaXhr(); }); return; } catch (e) {}
+  }
+  if (!viaImage()) viaXhr();
+}
+function sheetScreen(){
+  if (SHEET_SCREEN_SEL) {
+    try { var el = document.querySelector(SHEET_SCREEN_SEL); if (el && el.id) return el.id.substring(0, 40); } catch (e) {}
+  }
+  return String(location.hash || '').replace(/^#/, '').substring(0, 40) || 'main';
+}
+function sheet(event, extra, text){
+  if (!SHEET_OK) return;
+  sheetBeacon(SHEET_URL
+    + '?flow='   + encodeURIComponent(SHEET_FLOW)
+    + '&event='  + encodeURIComponent(event)
+    + '&uid='    + encodeURIComponent(SHEET_UID)
+    + '&app='    + encodeURIComponent(SHEET_APP)
+    + '&page='   + encodeURIComponent(SHEET_PAGE)
+    + '&screen=' + encodeURIComponent(sheetScreen())
+    + '&lang='   + encodeURIComponent(SHEET_LANG)
+    + '&oid='    + encodeURIComponent(SHEET_OID)
+    + '&x='      + encodeURIComponent(extra == null ? '' : String(extra).substring(0, 300))
+    + '&txt='    + encodeURIComponent(text == null ? '' : String(text).substring(0, 500))
+    + '&t='      + (+new Date()));
+}
+function sheetOnce(event, extra, text){ if (SHEET_ONCE[event]) return; SHEET_ONCE[event] = 1; sheet(event, extra, text); }
+function sheetThen(event, fn, extra, text){
+  sheet(event, extra, text);
+  setTimeout(function(){ try { fn(); } catch (e) {} }, 180);
+}
+function sheetLang(l){ SHEET_LANG = l; sheet('lang', l); }
+
+document.addEventListener('click', function(e){
+  var el = e.target;
+  while (el && el.nodeType === 1 && !el.getAttribute('data-sheet')) el = el.parentNode;
+  if (!el || el.nodeType !== 1) return;
+  if (el.getAttribute('aria-disabled') === 'true' || (' ' + (el.className || '') + ' ').indexOf(' off ') >= 0) return;
+  var ev = el.getAttribute('data-sheet'), x = el.getAttribute('data-sheet-x');
+  if (el.hasAttribute('data-sheet-once')) sheetOnce(ev, x); else sheet(ev, x);
+}, true);
+
+window.addEventListener('hashchange', function(){ sheet('screen'); }, false);
+sheet('view');
+/* ═══ end sheet tracker ═══ */
+
+/* ISP renewal ping check (STA-188) · CleverTap: ONE event + Google Sheet (every view, screen, tap):
+   shown = CleverTap's own Notification Viewed / inApp_Shown for the campaign id
+   CSP_IspRenewalPing_Quiz_Attempted  once, on the answer {question, option, is_correct, lang, read_seconds, quiz_seconds, creative}
+   Campaign Who: Did not do CSP_IspRenewalPing_Quiz_Attempted, time range Ever. */
+/* ── CT tracker (house module) ─────────────────────────────────────
+   Paste once, at the top of the creative's <script>. Rules it already obeys:
+   block comments only, no backslashes, ES5, no double-brace tokens.
+   Set the three constants, then instrument with data attributes:
+     <a data-ct="CTA_Tapped" data-ct-cta="call" ...>       -> CSP_X_CTA_Tapped {cta:'call', ...common}
+     <button data-ct="Closed" data-ct-via="cross" ...>
+   or from code:  ct('Answer_Selected',{option:2,is_correct:'no'})
+                  ctOnce('Attempted')            fires at most once per display
+                  ctThen('CTA_Tapped',{cta:'deeplink'},function(){ location.href=URL })
+   Common props on every event: creative, screen, lang, seconds_on_screen.
+   ─────────────────────────────────────────────────────────────── */
+var CT_PREFIX='CSP_IspRenewalPing_';       /* event name prefix */
+var CT_CREATIVE='isp_renewal_ping_bb_v3';       /* creative + version, sent on every event */
+var CT_LANG='hi';
+var CT_ALLOW={Quiz_Attempted:1};   /* the ONLY CleverTap event; shown comes from CleverTap's own impression */
+var ctTok=0;   /* when ठीक है was tapped */                   /* update via ctLang() when the user toggles */
+
+var ctT0=Date.now(),ctScreen='main',ctSent={},ctQ=[],ctTries=0;
+
+function ctBridge(){
+  if(window.CleverTap&&window.CleverTap.pushEvent)return 'android';
+  if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.clevertap)return 'ios';
+  return '';
+}
+function ctSend(name,p){
+  var b=ctBridge();
+  try{
+    if(b==='android'){window.CleverTap.pushEvent(name,JSON.stringify(p));return 1}
+    if(b==='ios'){window.webkit.messageHandlers.clevertap.postMessage({action:'recordEventWithProps',event:name,properties:p});return 1}
+  }catch(e){}
+  return 0;
+}
+/* bridge can attach late: queue and retry at 250ms x n, 6 tries */
+function ctFlush(){
+  while(ctQ.length&&ctBridge()){var e=ctQ.shift();ctSend(e[0],e[1])}
+  if(ctQ.length&&ctTries<6){ctTries++;setTimeout(ctFlush,250*ctTries)}
+}
+function ct(action,props){
+  var p={creative:CT_CREATIVE,screen:ctScreen,lang:CT_LANG,seconds_on_screen:Math.round((Date.now()-ctT0)/1000)};
+  if(props){for(var k in props){if(props.hasOwnProperty(k))p[k]=props[k]}}
+  if(!CT_ALLOW[action])return;
+  var name=CT_PREFIX+action;
+  /* always via the queue, so a late bridge still gets events in order (Shown first) */
+  ctQ.push([name,p]);
+  if(ctBridge())ctFlush();
+  else if(ctQ.length===1){ctTries=0;setTimeout(ctFlush,250)}
+}
+function ctOnce(action,props,key){
+  key=key||action;
+  if(ctSent[key])return 0;
+  ctSent[key]=1;ct(action,props);return 1;
+}
+/* fire the event, then navigate/close; navigating kills the WebView */
+function ctThen(action,props,fn,delay){ct(action,props);setTimeout(fn,delay===undefined?300:delay)}
+function ctLang(l){if(l===CT_LANG)return;var from=CT_LANG;CT_LANG=l;ct('Lang_Changed',{from:from,to:l})}
+function ctSetScreen(s){if(!s||s===ctScreen)return;ctScreen=s;ctOnce('Screen_Viewed',{screen:s},'Screen_Viewed:'+s)}
+function ctClose(){
+  try{
+    if(window.CleverTap&&window.CleverTap.dismissInAppNotification){window.CleverTap.dismissInAppNotification();return}
+    if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.clevertap){window.webkit.messageHandlers.clevertap.postMessage({action:'dismissInAppNotification'})}
+  }catch(e){}
+}
+
+/* declarative taps: capture phase, so the event fires BEFORE the element's own onclick/href */
+document.addEventListener('click',function(e){
+  var el=e.target;
+  while(el&&el!==document&&!(el.getAttribute&&el.getAttribute('data-ct')))el=el.parentNode;
+  if(!el||el===document)return;
+  if(el.getAttribute('aria-disabled')==='true'||(' '+el.className+' ').indexOf(' off ')>-1)return;
+  var props={},a=el.attributes;
+  for(var i=0;i<a.length;i++){
+    var n=a[i].name;
+    if(n.indexOf('data-ct-')===0)props[n.slice(8).split('-').join('_')]=a[i].value;
+  }
+  var once=el.getAttribute('data-ct-once');
+  if(once!==null){delete props.once;ctOnce(el.getAttribute('data-ct'),props)}
+  else ct(el.getAttribute('data-ct'),props);
+},true);
+
+/* :target multi-screen creatives: one Screen_Viewed per screen */
+window.addEventListener('hashchange',function(){ctSetScreen(location.hash.slice(1)||'main')});
+
+ctOnce('Shown');
+
+/* Language: Hindi is in the HTML (works even if this script dies); English lives here.
+   Every element with data-k gets txt[lang][key]. Keep both dictionaries in sync. */
+var lang='hi',txt={hi:{},en:{tip:'<b>Tip:</b> before you claim, ask the customer if their internet is working',tag:'Quick question',title:'From 21 Dec, a renewal ticket is resolved <span class="hl">only when the internet works</span>',sub:'-',r1:'-',r2:'-',r3:'As soon as the internet is on, payment goes to your wallet',q:'When will you get paid for an ISP renewal ticket?',o1:'As soon as I claim',o2:'When the internet works on the connection',lb1:'Correct answer',lb2:'Correct answer',right:'Exactly right! The ticket is resolved and payment reaches your wallet as soon as the internet works.',wrong:'Not on claim any more. The ticket is resolved only when the internet works on the connection.',done:'OK',ok:'OK'}};
+[].forEach.call(document.querySelectorAll('[data-k]'),function(el){txt.hi[el.getAttribute('data-k')]=el.innerHTML});
+txt.hi.toggle='English';txt.en.toggle='हिन्दी';
+function applyLang(){
+  var t=txt[lang];
+  [].forEach.call(document.querySelectorAll('[data-k]'),function(el){var k=el.getAttribute('data-k');if(t[k]!==undefined)el.innerHTML=t[k]});
+  [].forEach.call(document.querySelectorAll('.langLbl'),function(el){el.textContent=t.toggle});
+  document.documentElement.lang=lang;
+}
+function toggleLang(){lang=(lang==='hi')?'en':'hi';applyLang();ctLang(lang);sheetLang(lang)}
+
+var QUESTION_ID='renewal_claim_close',answered=0,closing=0;
+function ans(el,i){
+  if(answered)return;
+  answered=1;
+  var ok=el.getAttribute('data-c')==='1';
+  var right=document.querySelector('.op[data-c="1"]');
+  el.className='op '+(ok?'ok':'bad');
+  if(!ok)right.className='op ok';
+  document.getElementById('qb').className='b answered '+(ok?'right':'wrong');
+  var d=document.getElementById('done');d.className='btn';d.removeAttribute('aria-disabled');
+  ct('Answer_Selected',{question:QUESTION_ID,option:i,is_correct:ok?'yes':'no',attempt:1});
+  var tn=Date.now(),tk=ctTok||tn;
+  sheet('answer','opt='+i);sheet(ok?'correct':'wrong','opt='+i);sheetOnce('complete','opt='+i);
+  ctOnce('Quiz_Attempted',{question:QUESTION_ID,option:i,is_correct:ok?'yes':'no',read_seconds:Math.round((tk-ctT0)/1000),quiz_seconds:Math.round((tn-tk)/1000)});
+}
+function fin(e){
+  if(!answered||closing){if(e&&e.preventDefault)e.preventDefault();return false}
+  closing=1;
+  ct('Closed',{via:'done'});sheet('close','done');
+  if(!ctBridge())return true;
+  if(e&&e.preventDefault)e.preventDefault();
+  setTimeout(ctClose,300);
+  return false;
+}
+[].forEach.call(document.querySelectorAll('.op'),function(o){o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o.click()}})});
+</script>
+</body></html>

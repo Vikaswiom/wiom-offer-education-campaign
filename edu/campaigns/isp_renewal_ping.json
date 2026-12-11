@@ -26,5 +26,28 @@
   "pre_days": 30,
   "pending_reason": "The ping-check claim tables are not in Snowflake yet. Once they are, edu/metrics/isp_renewal_ping.sql = one row per reactive claim by a flagged CSP: CSP_ID, EVENT_TS (IST), OUTCOME = 1 if unblock reason is 'online at the claim'."
  },
- "sheet_page": "isp_renewal_ping_edu"
+ "sheet_page": "isp_renewal_ping_edu",
+ "screens": [
+  {
+   "png": "edu/img/isp_renewal_ping/1-main.png",
+   "label": "1. Education (opens on app launch)"
+  },
+  {
+   "png": "edu/img/isp_renewal_ping/2-q.png",
+   "label": "2. Quiz (after ठीक है)"
+  },
+  {
+   "png": "edu/img/isp_renewal_ping/3-wrong.png",
+   "label": "3a. Picked the old belief"
+  },
+  {
+   "png": "edu/img/isp_renewal_ping/4-right.png",
+   "label": "3b. Picked the new rule"
+  },
+  {
+   "png": "edu/img/isp_renewal_ping/5-en.png",
+   "label": "English version"
+  }
+ ],
+ "creative_html": "edu/creative/isp_renewal_ping.html"
 }

@@ -247,7 +247,7 @@ def build(key):
     ids = [c for c in cfg.get("campaign_ids", []) if c and not str(c).startswith("PASTE")]
     out = {"key": key, "title": cfg.get("title"), "generated": datetime.now(IST).strftime("%Y-%m-%d %H:%M IST"),
            "config": {k: cfg.get(k) for k in ("title", "linear", "live_date", "event", "question", "options",
-                                              "correct_option", "old_belief_option", "creative_png", "what", "audience", "sheet_page")}}
+                                              "correct_option", "old_belief_option", "creative_png", "what", "audience", "sheet_page", "screens", "creative_html")}}
     try:
         out["sheet"] = pull_sheet(cfg, key)
     except Exception as e:                       # the Sheet must never break the CleverTap part
