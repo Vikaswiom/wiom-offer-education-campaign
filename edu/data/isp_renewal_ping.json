@@ -1,11 +1,11 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-11 17:10 IST",
+ "generated": "2026-12-11 18:24 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
-  "live_date": "20261210",
+  "live_date": "20261211",
   "event": "CSP_IspRenewalPing_Quiz_Attempted",
   "question": "ISP रिन्यूअल टिकट के पैसे कब आएंगे?",
   "options": {
@@ -22,7 +22,7 @@
  "sheet": {
   "status": "ok",
   "csps": 0,
-  "rows": 5,
+  "rows": 49,
   "funnel": [
    {
     "event": "view",
@@ -66,8 +66,15 @@
    }
   ],
   "events": {
-   "view": 4,
-   "screen": 1
+   "view": 27,
+   "screen": 4,
+   "cta_ok": 3,
+   "complete": 3,
+   "wrong": 2,
+   "answer": 3,
+   "lang": 4,
+   "close": 2,
+   "correct": 1
   },
   "daily": [
    {
@@ -82,8 +89,27 @@
     "lang": 0
    }
   ],
-  "updated": "2026-12-11T11:40:47.636Z"
+  "updated": "2026-12-11T12:54:47.421Z"
  },
- "status": "not_live",
- "why": "No CleverTap campaign id in the config yet."
+ "status": "live",
+ "reach": {
+  "shown": 0,
+  "shown_raw": 0,
+  "attempted": 0,
+  "attempted_raw": 0,
+  "correct": 0,
+  "answered_with_correct_prop": 0,
+  "attempted_not_shown": 0
+ },
+ "belief": {
+  "options": [],
+  "english": 0,
+  "median_read_seconds": null,
+  "median_quiz_seconds": null
+ },
+ "daily": [],
+ "impact": {
+  "status": "pending",
+  "why": "The ping-check claim tables are not in Snowflake yet. Once they are, edu/metrics/isp_renewal_ping.sql = one row per reactive claim by a flagged CSP: CSP_ID, EVENT_TS (IST), OUTCOME = 1 if unblock reason is 'online at the claim'."
+ }
 }

@@ -4,9 +4,9 @@
  "what": "Belief break: from 21 Dec, a reactive ISP renewal ticket no longer resolves on claim; it resolves when the connection's net works, then payment lands in the wallet.",
  "audience": "CSPs whose ping-check flag is on (rollout batches from Akhil)",
  "campaign_ids": [
-  "PASTE_CAMPAIGN_ID"
+  "1796992538"
  ],
- "live_date": "20261210",
+ "live_date": "20261211",
  "event": "CSP_IspRenewalPing_Quiz_Attempted",
  "prop_option": "option",
  "prop_correct": "is_correct",
