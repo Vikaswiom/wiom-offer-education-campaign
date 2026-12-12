@@ -1,7 +1,7 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-11 18:29 IST",
+ "generated": "2026-12-12 11:28 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
@@ -44,97 +44,128 @@
  },
  "sheet": {
   "status": "ok",
-  "csps": 4,
-  "rows": 56,
+  "csps": 544,
+  "rows": 3233,
   "funnel": [
    {
     "event": "view",
     "label": "Opened the education",
-    "csps": 4
+    "csps": 543
    },
    {
     "event": "cta_ok",
     "label": "Tapped ठीक है (read it)",
-    "csps": 1
+    "csps": 428
    },
    {
     "event": "screen",
     "label": "Reached the quiz",
-    "csps": 2
+    "csps": 427
    },
    {
     "event": "answer",
     "label": "Answered",
-    "csps": 0
+    "csps": 361
    },
    {
     "event": "correct",
     "label": "Picked the new rule",
-    "csps": 0
+    "csps": 269
    },
    {
     "event": "wrong",
     "label": "Picked the old belief",
-    "csps": 0
+    "csps": 105
    },
    {
     "event": "close",
     "label": "Closed with ठीक है",
-    "csps": 0
+    "csps": 352
    },
    {
     "event": "lang",
     "label": "Switched language",
-    "csps": 0
+    "csps": 17
    }
   ],
   "events": {
-   "view": 31,
-   "screen": 6,
-   "cta_ok": 4,
-   "complete": 3,
-   "wrong": 2,
-   "answer": 3,
-   "lang": 4,
-   "close": 2,
-   "correct": 1
+   "view": 673,
+   "screen": 481,
+   "cta_ok": 481,
+   "complete": 396,
+   "wrong": 109,
+   "answer": 395,
+   "lang": 29,
+   "close": 382,
+   "correct": 287
   },
   "daily": [
    {
     "date": "2026-12-11",
-    "view": 4,
-    "cta_ok": 1,
-    "screen": 2,
-    "answer": 0,
-    "correct": 0,
-    "wrong": 0,
-    "close": 0,
-    "lang": 0
+    "view": 520,
+    "cta_ok": 407,
+    "screen": 406,
+    "answer": 339,
+    "correct": 254,
+    "wrong": 96,
+    "close": 331,
+    "lang": 16
+   },
+   {
+    "date": "2026-12-12",
+    "view": 40,
+    "cta_ok": 32,
+    "screen": 32,
+    "answer": 30,
+    "correct": 20,
+    "wrong": 10,
+    "close": 28,
+    "lang": 1
    }
   ],
-  "updated": "2026-12-11T12:59:55.982Z"
+  "updated": "2026-12-12T05:58:23.053Z"
  },
  "status": "live",
  "reach": {
-  "shown": 2,
-  "shown_raw": 2,
-  "attempted": 0,
-  "attempted_raw": 0,
-  "correct": 0,
-  "answered_with_correct_prop": 0,
+  "shown": 552,
+  "shown_raw": 659,
+  "attempted": 361,
+  "attempted_raw": 392,
+  "correct": 267,
+  "answered_with_correct_prop": 361,
   "attempted_not_shown": 0
  },
  "belief": {
-  "options": [],
-  "english": 0,
-  "median_read_seconds": null,
-  "median_quiz_seconds": null
+  "options": [
+   {
+    "option": "1",
+    "label": "क्लेम करते ही",
+    "csps": 94,
+    "is_correct": false,
+    "is_old_belief": true
+   },
+   {
+    "option": "2",
+    "label": "जब कनेक्शन पर नेट चले",
+    "csps": 267,
+    "is_correct": true,
+    "is_old_belief": false
+   }
+  ],
+  "english": 11,
+  "median_read_seconds": 21.0,
+  "median_quiz_seconds": 7.0
  },
  "daily": [
   {
    "date": "2026-12-11",
-   "shown": 2,
-   "attempted": 0
+   "shown": 529,
+   "attempted": 339
+  },
+  {
+   "date": "2026-12-12",
+   "shown": 40,
+   "attempted": 22
   }
  ],
  "impact": {
