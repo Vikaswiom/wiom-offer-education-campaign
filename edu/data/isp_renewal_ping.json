@@ -1,7 +1,7 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-13 04:00 IST",
+ "generated": "2026-12-13 15:34 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
@@ -44,43 +44,43 @@
  },
  "sheet": {
   "status": "ok",
-  "csps": 548,
-  "rows": 3282,
+  "csps": 549,
+  "rows": 3297,
   "funnel": [
    {
     "event": "view",
     "label": "Opened the education",
-    "csps": 547
+    "csps": 548
    },
    {
     "event": "cta_ok",
     "label": "Tapped ठीक है (read it)",
-    "csps": 430
+    "csps": 431
    },
    {
     "event": "screen",
     "label": "Reached the quiz",
-    "csps": 429
+    "csps": 430
    },
    {
     "event": "answer",
     "label": "Answered",
-    "csps": 363
+    "csps": 364
    },
    {
     "event": "correct",
     "label": "Picked the new rule",
-    "csps": 270
+    "csps": 271
    },
    {
     "event": "wrong",
     "label": "Picked the old belief",
-    "csps": 108
+    "csps": 109
    },
    {
     "event": "close",
     "label": "Closed with ठीक है",
-    "csps": 354
+    "csps": 355
    },
    {
     "event": "lang",
@@ -89,15 +89,15 @@
    }
   ],
   "events": {
-   "view": 683,
-   "screen": 488,
-   "cta_ok": 488,
-   "complete": 402,
-   "wrong": 113,
-   "answer": 401,
+   "view": 686,
+   "screen": 490,
+   "cta_ok": 490,
+   "complete": 404,
+   "wrong": 114,
+   "answer": 403,
    "lang": 30,
-   "close": 388,
-   "correct": 289
+   "close": 390,
+   "correct": 290
   },
   "daily": [
    {
@@ -121,18 +121,29 @@
     "wrong": 14,
     "close": 34,
     "lang": 2
+   },
+   {
+    "date": "2026-12-13",
+    "view": 3,
+    "cta_ok": 2,
+    "screen": 2,
+    "answer": 2,
+    "correct": 1,
+    "wrong": 1,
+    "close": 2,
+    "lang": 0
    }
   ],
-  "updated": "2026-12-12T22:30:20.637Z"
+  "updated": "2026-12-13T10:04:31.471Z"
  },
  "status": "live",
  "reach": {
-  "shown": 556,
-  "shown_raw": 669,
-  "attempted": 363,
-  "attempted_raw": 398,
+  "shown": 557,
+  "shown_raw": 672,
+  "attempted": 364,
+  "attempted_raw": 400,
   "correct": 268,
-  "answered_with_correct_prop": 363,
+  "answered_with_correct_prop": 364,
   "attempted_not_shown": 0
  },
  "belief": {
@@ -140,7 +151,7 @@
    {
     "option": "1",
     "label": "क्लेम करते ही",
-    "csps": 95,
+    "csps": 96,
     "is_correct": false,
     "is_old_belief": true
    },
@@ -166,6 +177,11 @@
    "date": "2026-12-12",
    "shown": 49,
    "attempted": 24
+  },
+  {
+   "date": "2026-12-13",
+   "shown": 3,
+   "attempted": 1
   }
  ],
  "impact": {
