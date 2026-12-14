@@ -1,7 +1,7 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-14 07:30 IST",
+ "generated": "2026-12-14 23:12 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
@@ -45,7 +45,7 @@
  "sheet": {
   "status": "ok",
   "csps": 549,
-  "rows": 3297,
+  "rows": 3299,
   "funnel": [
    {
     "event": "view",
@@ -89,7 +89,7 @@
    }
   ],
   "events": {
-   "view": 686,
+   "view": 688,
    "screen": 490,
    "cta_ok": 490,
    "complete": 404,
@@ -132,9 +132,20 @@
     "wrong": 1,
     "close": 2,
     "lang": 0
+   },
+   {
+    "date": "2026-12-14",
+    "view": 0,
+    "cta_ok": 0,
+    "screen": 0,
+    "answer": 0,
+    "correct": 0,
+    "wrong": 0,
+    "close": 0,
+    "lang": 0
    }
   ],
-  "updated": "2026-12-14T02:00:38.442Z"
+  "updated": "2026-12-14T17:42:52.648Z"
  },
  "status": "live",
  "reach": {
