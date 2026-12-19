@@ -1,7 +1,7 @@
 {
  "key": "isp_renewal_ping",
  "title": "ISP renewal ticket — resolved only when net works",
- "generated": "2026-12-19 06:55 IST",
+ "generated": "2026-12-19 13:37 IST",
  "config": {
   "title": "ISP renewal ticket — resolved only when net works",
   "linear": "STA-188",
@@ -145,7 +145,7 @@
     "lang": 0
    }
   ],
-  "updated": "2026-12-19T01:25:12.592Z"
+  "updated": "2026-12-19T08:07:52.099Z"
  },
  "status": "live",
  "reach": {
